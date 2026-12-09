@@ -22,15 +22,24 @@ jobs:
 
       - name: Install dependencies and sync Android assets
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           npx cap sync android
+
+      - name: Ensure Android SDK 35 and accept licenses
+        run: |
+          SDK_MANAGER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDK_MANAGER" ]; then
+            yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+            "$SDK_MANAGER" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          fi
 
       - name: Build Debug APK
         run: |
           cd android
+          sed -i 's/\r$//' gradlew
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
