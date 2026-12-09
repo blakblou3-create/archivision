@@ -47,6 +47,7 @@ interface AuthContextValue {
   emailVerified: boolean;
   profile: UserProfile | null;
   profileLoading: boolean;
+  profileError: string | null;
   isSignUpOpen: boolean;
   openSignUp: () => void;
   closeSignUp: () => void;
@@ -92,17 +93,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [emailVerified, setEmailVerified] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
+  const [profileError, setProfileError] = useState<string | null>(null);
   const [isSignUpOpen, setIsSignUpOpen] = useState(false);
 
   const ensureUserProfile = useCallback(async (firebaseUser: User) => {
     if (!firebaseUser.emailVerified) {
       setProfile(null);
+      setProfileError(null);
       setProfileLoading(false);
       return;
     }
 
     const path = `users/${firebaseUser.uid}`;
     setProfileLoading(true);
+    setProfileError(null);
     try {
       let tokenResult = await firebaseUser.getIdTokenResult();
       if (!tokenResult.claims.email_verified) {
@@ -183,9 +187,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (nextUser && nextUser.emailVerified) {
         void ensureUserProfile(nextUser).catch((err) => {
           console.error('Failed to load user profile:', err);
+          setProfileError('Unable to load your profile right now.');
         });
       } else {
         setProfile(null);
+        setProfileError(null);
       }
     });
 
@@ -275,13 +281,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const cleanCity = input.city.trim().slice(0, 100);
 
       try {
+        let tokenResult = await user.getIdTokenResult();
+        if (!tokenResult.claims.email_verified) {
+          tokenResult = await user.getIdTokenResult(true);
+        }
         const ref = doc(db, 'users', user.uid);
-        await updateDoc(ref, {
-          displayName: cleanName,
-          projectType: cleanProjectType,
-          city: cleanCity,
-          updatedAt: serverTimestamp(),
-        });
+        if (profile) {
+          await updateDoc(ref, {
+            displayName: cleanName,
+            projectType: cleanProjectType,
+            city: cleanCity,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          const tokenEmail =
+            typeof tokenResult.claims.email === 'string'
+              ? tokenResult.claims.email
+              : user.email || '';
+          await setDoc(ref, {
+            uid: user.uid,
+            displayName: cleanName,
+            email: tokenEmail.trim().slice(0, 254),
+            projectType: cleanProjectType,
+            city: cleanCity,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+        setProfileError(null);
         setProfile((prev) =>
           prev
             ? {
@@ -299,16 +326,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               },
         );
       } catch (error) {
-        handleFirestoreError(error, OperationType.UPDATE, path);
+        handleFirestoreError(
+          error,
+          profile ? OperationType.UPDATE : OperationType.CREATE,
+          path,
+        );
       }
     },
-    [user, emailVerified],
+    [user, emailVerified, profile],
   );
 
   const logout = useCallback(async () => {
     await signOut(auth);
     setEmailVerified(false);
     setProfile(null);
+    setProfileError(null);
   }, []);
 
   const openSignUp = useCallback(() => setIsSignUpOpen(true), []);
@@ -322,6 +354,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         emailVerified,
         profile,
         profileLoading,
+        profileError,
         isSignUpOpen,
         openSignUp,
         closeSignUp,

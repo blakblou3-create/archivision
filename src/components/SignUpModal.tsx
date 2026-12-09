@@ -47,6 +47,7 @@ export function SignUpModal() {
     emailVerified,
     profile,
     profileLoading,
+    profileError,
     isSignUpOpen,
     closeSignUp,
     signInWithGoogle,
@@ -256,12 +257,12 @@ export function SignUpModal() {
           </button>
         </div>
 
-        {errorMessage && (
+        {(errorMessage || profileError) && (
           <div
             role="alert"
             className="mt-5 px-4 py-3 text-sm text-neutral-900 bg-neutral-100 border border-neutral-300 rounded-xl"
           >
-            {errorMessage}
+            {errorMessage || profileError}
           </div>
         )}
 
