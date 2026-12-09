@@ -104,8 +104,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const path = `users/${firebaseUser.uid}`;
     setProfileLoading(true);
     try {
+      let tokenResult = await firebaseUser.getIdTokenResult();
+      if (!tokenResult.claims.email_verified) {
+        tokenResult = await firebaseUser.getIdTokenResult(true);
+      }
+      if (!tokenResult.claims.email_verified) {
+        setEmailVerified(false);
+        setProfile(null);
+        return;
+      }
+
       const ref = doc(db, 'users', firebaseUser.uid);
-      const snap = await getDoc(ref);
+      let snap;
+      try {
+        snap = await getDoc(ref);
+      } catch (error) {
+        handleFirestoreError(error, OperationType.GET, path);
+      }
 
       if (snap.exists()) {
         const data = snap.data();
@@ -126,29 +141,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           city: typeof data.city === 'string' ? data.city : '',
         });
       } else {
-        const email = (firebaseUser.email || '').trim().slice(0, 254);
+        const tokenEmail =
+          typeof tokenResult.claims.email === 'string'
+            ? tokenResult.claims.email
+            : firebaseUser.email || '';
+        const email = tokenEmail.trim().slice(0, 254);
         const displayName = sanitizeDisplayName(
           firebaseUser.displayName,
-          firebaseUser.email,
+          email,
         );
         const initialProfile: UserProfile = {
           uid: firebaseUser.uid,
           displayName,
           email,
           projectType: 'Private Residence',
-          city: '',
         };
 
-        await setDoc(ref, {
-          ...initialProfile,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
+        try {
+          await setDoc(ref, {
+            ...initialProfile,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (error) {
+          handleFirestoreError(error, OperationType.CREATE, path);
+        }
 
-        setProfile(initialProfile);
+        setProfile({ ...initialProfile, city: '' });
       }
-    } catch (error) {
-      handleFirestoreError(error, OperationType.GET, path);
     } finally {
       setProfileLoading(false);
     }
