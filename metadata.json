@@ -1,0 +1,6 @@
+{
+  "name": "Bespoke Architecture Studio",
+  "description": "The building you deserve has never been built before. Bespoke Architecture Studio designs private residences and commercial spaces from a blank page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

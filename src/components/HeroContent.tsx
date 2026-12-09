@@ -1,0 +1,12 @@
+export function HeroContent() {
+  return (
+    <section className="pt-24 sm:pt-28 pb-1 text-center px-4 sm:px-6">
+      <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-semibold tracking-tight text-neutral-900 leading-[1.05] max-w-3xl mx-auto">
+        Archivision
+      </h1>
+      <p className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-neutral-900 max-w-xl mx-auto leading-relaxed">
+        The building you deserve has never been built before.
+      </p>
+    </section>
+  );
+}
