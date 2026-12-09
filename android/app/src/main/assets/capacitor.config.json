@@ -1,0 +1,8 @@
+{
+	"appId": "com.archivision.app",
+	"appName": "Archivision",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	}
+}
