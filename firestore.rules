@@ -47,6 +47,30 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidAppointment(data) {
+      return data.keys().hasAll(['firstName', 'lastName', 'email', 'phone', 'projectType', 'status', 'createdAt'])
+        && data.keys().hasOnly(['firstName', 'lastName', 'email', 'phone', 'projectType', 'notes', 'uid', 'status', 'createdAt'])
+        && data.firstName is string
+        && data.firstName.size() >= 1
+        && data.firstName.size() <= 80
+        && data.lastName is string
+        && data.lastName.size() >= 1
+        && data.lastName.size() <= 80
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.phone is string
+        && data.phone.size() >= 6
+        && data.phone.size() <= 30
+        && data.phone.matches('^[0-9+()\\s\\-.]{6,30}$')
+        && data.projectType in ['Villa privée', 'Immeuble / Commercial', 'Rénovation / Sur-mesure']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('uid' in data) || (isSignedIn() && data.uid is string && data.uid == request.auth.uid && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_\\-]+$')))
+        && data.status == 'pending'
+        && data.createdAt is timestamp;
+    }
+
     match /users/{userId} {
       allow get: if isValidId(userId) && isOwner(userId);
       allow list: if false;
@@ -67,6 +91,16 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time;
       allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    match /appointments/{appointmentId} {
+      allow get: if isValidId(appointmentId) && isSignedIn() && ('uid' in existing()) && existing().uid == request.auth.uid;
+      allow list: if isSignedIn() && existing().uid == request.auth.uid;
+      allow create: if isValidId(appointmentId)
+        && isValidAppointment(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }

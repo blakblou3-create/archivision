@@ -6,7 +6,10 @@ export function HeroContent() {
         <br />
         CONSTRUCTION
       </h1>
-      <p className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-neutral-900 max-w-xl mx-auto leading-relaxed">
+      <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base font-medium uppercase tracking-[0.18em] text-neutral-600 max-w-2xl mx-auto">
+        Bureau d&apos;études d&apos;architecture et d&apos;urbanisme
+      </p>
+      <p className="mt-4 sm:mt-5 text-base sm:text-lg md:text-xl text-neutral-900 max-w-xl mx-auto leading-relaxed">
         The building you deserve has never been built before.
       </p>
     </section>

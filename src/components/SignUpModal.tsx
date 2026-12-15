@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useAuth } from './AuthContext';
 import type { ProjectType } from './AuthContext';
+import { Magnetic } from './Magnetic';
 
 const PROJECT_TYPES: ProjectType[] = [
   'Private Residence',
@@ -368,17 +369,19 @@ export function SignUpModal() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-              >
-                {submitting
-                  ? 'Please wait...'
-                  : authMode === 'signup'
-                    ? 'Create account'
-                    : 'Sign in'}
-              </button>
+              <Magnetic strength={0.18} maxOffset={8} className="w-full">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                >
+                  {submitting
+                    ? 'Please wait...'
+                    : authMode === 'signup'
+                      ? 'Create account'
+                      : 'Sign in'}
+                </button>
+              </Magnetic>
             </form>
 
             <div className="my-5 flex items-center gap-3">
@@ -387,38 +390,40 @@ export function SignUpModal() {
               <div className="h-px flex-1 bg-neutral-200" />
             </div>
 
-            <button
-              type="button"
-              onClick={handleGoogleSignUp}
-              disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-3 text-sm font-medium text-neutral-900 bg-white border border-neutral-300 rounded-full px-6 py-3 hover:border-neutral-900 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
+            <Magnetic strength={0.18} maxOffset={8} className="w-full">
+              <button
+                type="button"
+                onClick={handleGoogleSignUp}
+                disabled={submitting}
+                className="w-full inline-flex items-center justify-center gap-3 text-sm font-medium text-neutral-900 bg-white border border-neutral-300 rounded-full px-6 py-3 hover:border-neutral-900 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
               >
-                <path
-                  d="M21.805 10.023H12.2v3.955h5.512c-.237 1.27-.956 2.346-2.036 3.067v2.548h3.292c1.926-1.773 3.037-4.384 3.037-7.482 0-.695-.062-1.367-.2-2.088Z"
-                  fill="#171717"
-                />
-                <path
-                  d="M12.2 22c2.753 0 5.06-.912 6.747-2.467l-3.292-2.548c-.912.611-2.078.972-3.455.972-2.656 0-4.906-1.793-5.71-4.203H3.092v2.63C4.77 19.718 8.215 22 12.2 22Z"
-                  fill="#404040"
-                />
-                <path
-                  d="M6.49 13.754A5.995 5.995 0 0 1 6.176 11.8c0-.678.117-1.336.314-1.954V7.216H3.092A9.97 9.97 0 0 0 2 11.8c0 1.613.386 3.139 1.092 4.584l3.398-2.63Z"
-                  fill="#737373"
-                />
-                <path
-                  d="M12.2 5.643c1.497 0 2.84.515 3.897 1.525l2.922-2.922C17.255 2.603 14.948 1.6 12.2 1.6 8.215 1.6 4.77 3.882 3.092 7.216l3.398 2.63c.804-2.41 3.054-4.203 5.71-4.203Z"
-                  fill="#171717"
-                />
-              </svg>
-              <span>Continue with Google</span>
-            </button>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21.805 10.023H12.2v3.955h5.512c-.237 1.27-.956 2.346-2.036 3.067v2.548h3.292c1.926-1.773 3.037-4.384 3.037-7.482 0-.695-.062-1.367-.2-2.088Z"
+                    fill="#171717"
+                  />
+                  <path
+                    d="M12.2 22c2.753 0 5.06-.912 6.747-2.467l-3.292-2.548c-.912.611-2.078.972-3.455.972-2.656 0-4.906-1.793-5.71-4.203H3.092v2.63C4.77 19.718 8.215 22 12.2 22Z"
+                    fill="#404040"
+                  />
+                  <path
+                    d="M6.49 13.754A5.995 5.995 0 0 1 6.176 11.8c0-.678.117-1.336.314-1.954V7.216H3.092A9.97 9.97 0 0 0 2 11.8c0 1.613.386 3.139 1.092 4.584l3.398-2.63Z"
+                    fill="#737373"
+                  />
+                  <path
+                    d="M12.2 5.643c1.497 0 2.84.515 3.897 1.525l2.922-2.922C17.255 2.603 14.948 1.6 12.2 1.6 8.215 1.6 4.77 3.882 3.092 7.216l3.398 2.63c.804-2.41 3.054-4.203 5.71-4.203Z"
+                    fill="#171717"
+                  />
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+            </Magnetic>
           </div>
         ) : !emailVerified ? (
           <div className="mt-6 space-y-4">
@@ -540,13 +545,15 @@ export function SignUpModal() {
             </div>
 
             <div className="pt-2 flex items-center justify-between gap-4">
-              <button
-                type="submit"
-                disabled={profileLoading || submitting}
-                className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-2.5 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
-              >
-                {submitting ? 'Saving...' : 'Save profile'}
-              </button>
+              <Magnetic strength={0.25}>
+                <button
+                  type="submit"
+                  disabled={profileLoading || submitting}
+                  className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-2.5 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  {submitting ? 'Saving...' : 'Save profile'}
+                </button>
+              </Magnetic>
 
               <button
                 type="button"

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
+import { Magnetic } from './Magnetic';
 import { PWAInstallButton } from './PWAInstallButton';
 
 const LOGO_PATH =
@@ -22,7 +23,12 @@ function BrandLogo() {
   );
 }
 
-export function Navbar() {
+interface NavbarProps {
+  onBookMeeting: () => void;
+  onNavigateHome: () => void;
+}
+
+export function Navbar({ onBookMeeting, onNavigateHome }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { user, profile, openSignUp } = useAuth();
 
@@ -54,42 +60,62 @@ export function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 sm:py-5">
-        <a
-          href="#"
-          aria-label="EL AFAK CONSTRUCTION"
-          className="inline-flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
-        >
-          <BrandLogo />
-        </a>
+        <Magnetic strength={0.28}>
+          <a
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateHome();
+            }}
+            aria-label="EL AFAK CONSTRUCTION"
+            className="inline-flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
+          >
+            <BrandLogo />
+          </a>
+        </Magnetic>
 
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={isOpen}
-          className="group absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center gap-[5px] w-10 h-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 rounded-full"
-        >
-          <span className="block w-6 h-[1.5px] bg-neutral-900 rounded-full group-hover:w-5 transition-all duration-300" />
-          <span className="block w-6 h-[1.5px] bg-neutral-900 rounded-full group-hover:w-5 transition-all duration-300" />
-        </button>
+        <div className="absolute left-1/2 -translate-x-1/2">
+          <Magnetic strength={0.35}>
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={isOpen}
+              className="group flex flex-col items-center justify-center gap-[5px] w-10 h-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 rounded-full"
+            >
+              <span className="block w-6 h-[1.5px] bg-neutral-900 rounded-full group-hover:w-5 transition-all duration-300" />
+              <span className="block w-6 h-[1.5px] bg-neutral-900 rounded-full group-hover:w-5 transition-all duration-300" />
+            </button>
+          </Magnetic>
+        </div>
 
         <div className="hidden sm:flex items-center gap-4 shrink-0">
-          <PWAInstallButton variant="header" />
+          <Magnetic strength={0.28}>
+            <PWAInstallButton variant="header" />
+          </Magnetic>
 
-          <button
-            type="button"
-            onClick={openSignUp}
-            className="text-sm font-medium text-neutral-900 hover:text-neutral-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
-          >
-            {user ? profile?.displayName?.split(' ')[0] || 'Account' : 'Sign up'}
-          </button>
+          <Magnetic strength={0.28}>
+            <button
+              type="button"
+              onClick={openSignUp}
+              className="text-sm font-medium text-neutral-900 hover:text-neutral-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
+            >
+              {user ? profile?.displayName?.split(' ')[0] || 'Account' : 'Sign up'}
+            </button>
+          </Magnetic>
 
-          <a
-            href="#"
-            className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-5 py-2.5 hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-          >
-            Book a meeting
-          </a>
+          <Magnetic strength={0.32}>
+            <a
+              href="#/rendez-vous"
+              onClick={(e) => {
+                e.preventDefault();
+                onBookMeeting();
+              }}
+              className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-5 py-2.5 hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+            >
+              Book a meeting
+            </a>
+          </Magnetic>
         </div>
 
         <div className="w-7 sm:hidden" aria-hidden="true" />
@@ -118,8 +144,12 @@ export function Navbar() {
       >
         <div className="flex items-center justify-between">
           <a
-            href="#"
-            onClick={() => setIsOpen(false)}
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsOpen(false);
+              onNavigateHome();
+            }}
             aria-label="EL AFAK CONSTRUCTION"
             tabIndex={isOpen ? 0 : -1}
             className="inline-flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
@@ -151,8 +181,12 @@ export function Navbar() {
           {MENU_LINKS.map((label, i) => (
             <a
               key={label}
-              href="#"
-              onClick={() => setIsOpen(false)}
+              href="#/"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsOpen(false);
+                onNavigateHome();
+              }}
               tabIndex={isOpen ? 0 : -1}
               style={{
                 transitionDelay: isOpen ? `${150 + i * 60}ms` : '0ms',
@@ -168,40 +202,48 @@ export function Navbar() {
           ))}
 
           <div className="pt-12 flex flex-wrap items-center gap-4">
-            <a
-              href="#"
-              onClick={() => setIsOpen(false)}
-              tabIndex={isOpen ? 0 : -1}
-              style={{
-                transitionDelay: isOpen ? '400ms' : '0ms',
-              }}
-              className={`inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 ${
-                isOpen
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-4'
-              }`}
-            >
-              Book a meeting
-            </a>
+            <Magnetic strength={0.3}>
+              <a
+                href="#/rendez-vous"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsOpen(false);
+                  onBookMeeting();
+                }}
+                tabIndex={isOpen ? 0 : -1}
+                style={{
+                  transitionDelay: isOpen ? '400ms' : '0ms',
+                }}
+                className={`inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 ${
+                  isOpen
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-4'
+                }`}
+              >
+                Book a meeting
+              </a>
+            </Magnetic>
 
-            <button
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                openSignUp();
-              }}
-              tabIndex={isOpen ? 0 : -1}
-              style={{
-                transitionDelay: isOpen ? '440ms' : '0ms',
-              }}
-              className={`inline-flex items-center justify-center text-sm font-medium text-neutral-900 border border-neutral-300 rounded-full px-6 py-3 hover:border-neutral-900 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 ${
-                isOpen
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-4'
-              }`}
-            >
-              {user ? 'Account' : 'Sign up'}
-            </button>
+            <Magnetic strength={0.3}>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  openSignUp();
+                }}
+                tabIndex={isOpen ? 0 : -1}
+                style={{
+                  transitionDelay: isOpen ? '440ms' : '0ms',
+                }}
+                className={`inline-flex items-center justify-center text-sm font-medium text-neutral-900 border border-neutral-300 rounded-full px-6 py-3 hover:border-neutral-900 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 ${
+                  isOpen
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-4'
+                }`}
+              >
+                {user ? 'Account' : 'Sign up'}
+              </button>
+            </Magnetic>
 
             <div
               style={{
