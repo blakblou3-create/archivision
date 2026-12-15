@@ -87,7 +87,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "d179335d147239d17e41911be8c9e953"
   }, {
     "url": "index.html",
-    "revision": "cfdf7f8cd9ebfadd170b841923c4014e"
+    "revision": "399ded1c0e390b7731a11c13a7618684"
   }, {
     "url": "icon.svg",
     "revision": "dfd9b2d731a40344493e9b78491e97fd"
@@ -95,13 +95,28 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "apple-touch-icon.png",
     "revision": "ff754e27de514ec50b864d5913856ba9"
   }, {
+    "url": "src/assets/images/villa_travertine_courtyard_1797322769689.jpg",
+    "revision": "81dba10b7796a5fef23e9fab0d0654cd"
+  }, {
+    "url": "src/assets/images/villa_modern_cantilever_1797322769419.jpg",
+    "revision": "1a50ffe34aa04ab014b1701cfbbdb56c"
+  }, {
+    "url": "src/assets/images/building_urban_monolith_1797322770317.jpg",
+    "revision": "18fe911597dbaa6150da8a55aac42fdf"
+  }, {
+    "url": "src/assets/images/building_contemporary_facade_1797322769944.jpg",
+    "revision": "683b49377e6fb44e9c70138abeccc63b"
+  }, {
     "url": "assets/workbox-window.prod.es5-Bd17z0YL.js",
     "revision": null
   }, {
-    "url": "assets/index-BsQHheQi.css",
+    "url": "assets/index-DcOaflj9.js",
     "revision": null
   }, {
-    "url": "assets/index-BTmmpjZX.js",
+    "url": "assets/index-D9-sZCaB.css",
+    "revision": null
+  }, {
+    "url": "assets/aistudio/image_85a880b8.png",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
@@ -120,7 +135,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "7af12cc734ec2565c0b14d15fdceb203"
   }, {
     "url": "manifest.webmanifest",
-    "revision": "df3802a2758e9d2692f14f683f4ba83b"
+    "revision": "dc8df90a8f22541e84d4c03c989f846c"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html")));

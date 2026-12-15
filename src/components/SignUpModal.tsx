@@ -238,11 +238,11 @@ export function SignUpModal() {
             <p className="mt-1.5 text-sm text-neutral-600 leading-relaxed">
               {user
                 ? emailVerified
-                  ? 'Manage your Archivision client profile.'
-                  : 'Confirm your email address to activate your Archivision profile.'
+                  ? 'Manage your EL AFAK CONSTRUCTION client profile.'
+                  : 'Confirm your email address to activate your EL AFAK CONSTRUCTION profile.'
                 : authMode === 'signup'
-                  ? 'Create your Archivision account to save project briefs and book consultations.'
-                  : 'Sign in to access your Archivision client profile.'}
+                  ? 'Create your EL AFAK CONSTRUCTION account to save project briefs and book consultations.'
+                  : 'Sign in to access your EL AFAK CONSTRUCTION client profile.'}
             </p>
           </div>
 

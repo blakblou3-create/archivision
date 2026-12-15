@@ -56,7 +56,7 @@ export function Navbar() {
       <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 sm:py-5">
         <a
           href="#"
-          aria-label="Archivision"
+          aria-label="EL AFAK CONSTRUCTION"
           className="inline-flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
         >
           <BrandLogo />
@@ -120,7 +120,7 @@ export function Navbar() {
           <a
             href="#"
             onClick={() => setIsOpen(false)}
-            aria-label="Archivision"
+            aria-label="EL AFAK CONSTRUCTION"
             tabIndex={isOpen ? 0 : -1}
             className="inline-flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
           >

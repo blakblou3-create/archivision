@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Registered Archivision client profile created during sign up.",
+      "description": "Registered EL AFAK CONSTRUCTION client profile created during sign up.",
       "type": "object",
       "properties": {
         "uid": {

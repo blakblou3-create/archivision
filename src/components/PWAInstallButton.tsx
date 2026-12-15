@@ -63,7 +63,7 @@ export function PWAInstallButton({
                 id="ios-install-title"
                 className="text-lg font-semibold text-neutral-900"
               >
-                Install Archivision
+                Install EL AFAK CONSTRUCTION
               </h3>
               <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
                 1. Tap the <strong className="text-neutral-900">Share</strong>{' '}

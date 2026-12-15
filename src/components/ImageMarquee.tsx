@@ -4,44 +4,71 @@ import type { PointerEvent, SyntheticEvent } from 'react';
 interface MarqueeImage {
   primary: string;
   fallback: string;
+  alt: string;
 }
 
 const IMAGES: MarqueeImage[] = [
+  {
+    primary: '/src/assets/images/villa_modern_cantilever_1797322769419.jpg',
+    fallback: '/src/assets/images/villa_modern_cantilever_1797322769419.jpg',
+    alt: 'Modern luxury cantilevered concrete villa with reflection pool',
+  },
+  {
+    primary: '/src/assets/images/building_contemporary_facade_1797322769944.jpg',
+    fallback: '/src/assets/images/building_contemporary_facade_1797322769944.jpg',
+    alt: 'Contemporary architectural residential and commercial building facade',
+  },
+  {
+    primary: '/src/assets/images/villa_travertine_courtyard_1797322769689.jpg',
+    fallback: '/src/assets/images/villa_travertine_courtyard_1797322769689.jpg',
+    alt: 'Travertine stone luxury villa with double-height courtyard',
+  },
+  {
+    primary: '/src/assets/images/building_urban_monolith_1797322770317.jpg',
+    fallback: '/src/assets/images/building_urban_monolith_1797322770317.jpg',
+    alt: 'Modern urban apartment building with horizontal terraces',
+  },
   {
     primary:
       'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120544_94be5de4-0f4f-494c-bb78-c532290040a6.png&w=1920&q=85',
     fallback:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_120544_94be5de4-0f4f-494c-bb78-c532290040a6.png',
+    alt: '',
   },
   {
     primary:
       'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120601_5c6e4705-b992-4227-9dff-9b000351c283.png&w=1920&q=85',
     fallback:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_120601_5c6e4705-b992-4227-9dff-9b000351c283.png',
+    alt: '',
   },
   {
     primary:
       'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120619_7bc65416-a3d7-4e8c-9929-743f233378fe.png&w=1920&q=85',
     fallback:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_120619_7bc65416-a3d7-4e8c-9929-743f233378fe.png',
+    alt: '',
   },
   {
     primary:
       'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120627_b40a97b0-c5fa-408c-a77e-dc8fa44f8584.png&w=1920&q=85',
     fallback:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_120627_b40a97b0-c5fa-408c-a77e-dc8fa44f8584.png',
+    alt: '',
   },
   {
     primary:
       'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120635_515cde41-2dc6-48ce-a236-088a5bc74ca8.png&w=1920&q=85',
     fallback:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_120635_515cde41-2dc6-48ce-a236-088a5bc74ca8.png',
+    alt: '',
   },
   {
     primary:
       'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120645_5a1170c6-145b-477b-abd2-f8620acccd8d.png&w=1920&q=85',
     fallback:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_120645_5a1170c6-145b-477b-abd2-f8620acccd8d.png',
+    alt: '',
   },
 ];
 
@@ -205,7 +232,7 @@ export function ImageMarquee() {
               loading="lazy"
               draggable={false}
               referrerPolicy="no-referrer"
-              alt=""
+              alt={image.alt}
             />
           </div>
         ))}

@@ -21,10 +21,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Archivision',
-          short_name: 'Archivision',
+          name: 'EL AFAK CONSTRUCTION',
+          short_name: 'El Afak',
           description:
-            'The building you deserve has never been built before. Archivision designs private residences and commercial spaces from a blank page.',
+            'The building you deserve has never been built before. EL AFAK CONSTRUCTION designs private residences and commercial spaces from a blank page.',
           theme_color: '#ffffff',
           background_color: '#ffffff',
           display: 'standalone',
@@ -52,7 +52,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
