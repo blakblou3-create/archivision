@@ -174,7 +174,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 rounded-sm"
+            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 rounded-sm"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Retour à l&apos;accueil</span>
@@ -183,61 +183,61 @@ export function BookingPage({ onBack }: BookingPageProps) {
       </div>
 
       <header className="mb-8 sm:mb-10">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
           EL AFAK CONSTRUCTION — CONSULTATION
         </p>
-        <h1 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.08]">
+        <h1 className="mt-3 text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 leading-[1.08]">
           Prendre rendez-vous
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
           Renseignez vos coordonnées afin que notre équipe d&apos;architectes
           vous recontacte rapidement pour planifier votre entretien.
         </p>
       </header>
 
       {submitted ? (
-        <div className="border border-neutral-200 rounded-2xl p-6 sm:p-8 bg-white">
-          <div className="w-11 h-11 rounded-full bg-neutral-900 text-white flex items-center justify-center mb-5">
+        <div className="border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 bg-white dark:bg-neutral-900/60 transition-colors duration-300">
+          <div className="w-11 h-11 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center mb-5">
             <Check className="w-5 h-5" aria-hidden="true" />
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-neutral-900">
+          <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
             Demande de rendez-vous confirmée
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
             Merci {submitted.firstName} {submitted.lastName}. Votre demande a
             bien été enregistrée par EL AFAK CONSTRUCTION.
           </p>
 
-          <dl className="mt-6 pt-6 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <dl className="mt-6 pt-6 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div>
-              <dt className="text-xs uppercase tracking-wider text-neutral-500">
+              <dt className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 Nom &amp; Prénom
               </dt>
-              <dd className="mt-1 font-medium text-neutral-900">
+              <dd className="mt-1 font-medium text-neutral-900 dark:text-neutral-100">
                 {submitted.lastName} {submitted.firstName}
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wider text-neutral-500">
+              <dt className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 Adresse e-mail
               </dt>
-              <dd className="mt-1 font-medium text-neutral-900 break-all">
+              <dd className="mt-1 font-medium text-neutral-900 dark:text-neutral-100 break-all">
                 {submitted.email}
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wider text-neutral-500">
+              <dt className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 Numéro de téléphone
               </dt>
-              <dd className="mt-1 font-medium text-neutral-900">
+              <dd className="mt-1 font-medium text-neutral-900 dark:text-neutral-100">
                 {submitted.phone}
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wider text-neutral-500">
+              <dt className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 Type de projet
               </dt>
-              <dd className="mt-1 font-medium text-neutral-900">
+              <dd className="mt-1 font-medium text-neutral-900 dark:text-neutral-100">
                 {submitted.projectType}
               </dd>
             </div>
@@ -248,7 +248,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
               >
                 Retour à l&apos;accueil
               </button>
@@ -257,7 +257,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center justify-center text-sm font-medium text-neutral-900 border border-neutral-300 rounded-full px-6 py-3 hover:border-neutral-900 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                className="inline-flex items-center justify-center text-sm font-medium text-neutral-900 dark:text-neutral-100 border border-neutral-300 dark:border-neutral-700 rounded-full px-6 py-3 hover:border-neutral-900 dark:hover:border-neutral-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
               >
                 Nouveau rendez-vous
               </button>
@@ -268,12 +268,12 @@ export function BookingPage({ onBack }: BookingPageProps) {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="border border-neutral-200 rounded-2xl p-6 sm:p-8 bg-white space-y-5"
+          className="border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 bg-white dark:bg-neutral-900/60 space-y-5 transition-colors duration-300"
         >
           {errorMessage && (
             <div
               role="alert"
-              className="px-4 py-3 text-sm text-neutral-900 bg-neutral-100 border border-neutral-300 rounded-xl"
+              className="px-4 py-3 text-sm text-neutral-900 dark:text-neutral-100 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl"
             >
               {errorMessage}
             </div>
@@ -283,7 +283,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
             <div>
               <label
                 htmlFor="booking-lastname"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
               >
                 Nom *
               </label>
@@ -298,14 +298,14 @@ export function BookingPage({ onBack }: BookingPageProps) {
                 onChange={(e) => setLastName(e.target.value)}
                 disabled={submitting}
                 placeholder="Votre nom"
-                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="booking-firstname"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
               >
                 Prénom *
               </label>
@@ -320,7 +320,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
                 onChange={(e) => setFirstName(e.target.value)}
                 disabled={submitting}
                 placeholder="Votre prénom"
-                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
               />
             </div>
           </div>
@@ -329,7 +329,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
             <div>
               <label
                 htmlFor="booking-email"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
               >
                 Adresse e-mail *
               </label>
@@ -344,14 +344,14 @@ export function BookingPage({ onBack }: BookingPageProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={submitting}
                 placeholder="nom@exemple.com"
-                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="booking-phone"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
               >
                 Numéro de téléphone *
               </label>
@@ -366,13 +366,13 @@ export function BookingPage({ onBack }: BookingPageProps) {
                 onChange={(e) => setPhone(e.target.value)}
                 disabled={submitting}
                 placeholder="+213 555 00 00 00"
-                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <span className="block text-xs font-medium text-neutral-700 mb-2">
+            <span className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-2">
               Type de projet
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -386,8 +386,8 @@ export function BookingPage({ onBack }: BookingPageProps) {
                     disabled={submitting}
                     className={`px-3.5 py-2.5 text-xs font-medium rounded-xl border transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-neutral-900 text-white border-neutral-900'
-                        : 'bg-white text-neutral-700 border-neutral-300 hover:border-neutral-900'
+                        ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white'
+                        : 'bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-300'
                     }`}
                   >
                     {type}
@@ -400,7 +400,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
           <div>
             <label
               htmlFor="booking-notes"
-              className="block text-xs font-medium text-neutral-700 mb-1.5"
+              className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
             >
               Message ou disponibilités (optionnel)
             </label>
@@ -413,7 +413,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
               onChange={(e) => setNotes(e.target.value)}
               disabled={submitting}
               placeholder="Décrivez brièvement votre projet ou vos créneaux préférés..."
-              className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors resize-none"
+              className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors resize-none"
             />
           </div>
 
@@ -422,7 +422,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 text-sm font-medium text-white bg-neutral-900 rounded-full px-7 py-3 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                className="inline-flex items-center justify-center gap-2 text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-7 py-3 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
               >
                 <CalendarCheck2 className="w-4 h-4" aria-hidden="true" />
                 <span>
@@ -431,7 +431,9 @@ export function BookingPage({ onBack }: BookingPageProps) {
               </button>
             </Magnetic>
 
-            <span className="text-xs text-neutral-500">* Champs obligatoires</span>
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">
+              * Champs obligatoires
+            </span>
           </div>
         </form>
       )}

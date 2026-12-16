@@ -218,15 +218,15 @@ export function SignUpModal() {
       <div
         onClick={closeSignUp}
         aria-hidden="true"
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
+        className="fixed inset-0 bg-black/50 dark:bg-black/75 backdrop-blur-sm transition-opacity duration-300"
       />
 
-      <div className="relative z-10 w-full max-w-md bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="relative z-10 w-full max-w-md bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto transition-colors duration-300">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
               id="signup-modal-title"
-              className="text-2xl font-semibold tracking-tight text-neutral-900"
+              className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50"
             >
               {user
                 ? emailVerified
@@ -236,7 +236,7 @@ export function SignUpModal() {
                   ? 'Sign up'
                   : 'Sign in'}
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-600 leading-relaxed">
+            <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {user
                 ? emailVerified
                   ? 'Manage your EL AFAK CONSTRUCTION client profile.'
@@ -251,31 +251,31 @@ export function SignUpModal() {
             type="button"
             onClick={closeSignUp}
             aria-label="Close dialog"
-            className="relative w-10 h-10 -mt-1 -mr-1 rounded-full hover:bg-neutral-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+            className="relative w-10 h-10 -mt-1 -mr-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-900 flex items-center justify-center transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
           >
-            <span className="absolute w-4 h-[1.5px] bg-neutral-900 rounded-full rotate-45" />
-            <span className="absolute w-4 h-[1.5px] bg-neutral-900 rounded-full -rotate-45" />
+            <span className="absolute w-4 h-[1.5px] bg-neutral-900 dark:bg-neutral-100 rounded-full rotate-45" />
+            <span className="absolute w-4 h-[1.5px] bg-neutral-900 dark:bg-neutral-100 rounded-full -rotate-45" />
           </button>
         </div>
 
         {(errorMessage || profileError) && (
           <div
             role="alert"
-            className="mt-5 px-4 py-3 text-sm text-neutral-900 bg-neutral-100 border border-neutral-300 rounded-xl"
+            className="mt-5 px-4 py-3 text-sm text-neutral-900 dark:text-neutral-100 bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl"
           >
             {errorMessage || profileError}
           </div>
         )}
 
         {noticeMessage && (
-          <p className="mt-4 text-xs font-medium text-neutral-900">
+          <p className="mt-4 text-xs font-medium text-neutral-900 dark:text-neutral-100">
             {noticeMessage}
           </p>
         )}
 
         {!user ? (
           <div className="mt-6">
-            <div className="grid grid-cols-2 gap-1 p-1 bg-neutral-100 rounded-xl mb-5">
+            <div className="grid grid-cols-2 gap-1 p-1 bg-neutral-100 dark:bg-neutral-900 rounded-xl mb-5">
               <button
                 type="button"
                 onClick={() => {
@@ -284,8 +284,8 @@ export function SignUpModal() {
                 }}
                 className={`py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   authMode === 'signup'
-                    ? 'bg-white text-neutral-900 shadow-sm'
-                    : 'text-neutral-600 hover:text-neutral-900'
+                    ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
                 }`}
               >
                 Create account
@@ -298,8 +298,8 @@ export function SignUpModal() {
                 }}
                 className={`py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   authMode === 'signin'
-                    ? 'bg-white text-neutral-900 shadow-sm'
-                    : 'text-neutral-600 hover:text-neutral-900'
+                    ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50 shadow-sm'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
                 }`}
               >
                 Sign in
@@ -311,7 +311,7 @@ export function SignUpModal() {
                 <div>
                   <label
                     htmlFor="auth-name"
-                    className="block text-xs font-medium text-neutral-700 mb-1.5"
+                    className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                   >
                     Account name
                   </label>
@@ -323,7 +323,7 @@ export function SignUpModal() {
                     value={accountName}
                     onChange={(e) => setAccountName(e.target.value)}
                     disabled={submitting}
-                    className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
                     placeholder="Your name"
                   />
                 </div>
@@ -332,7 +332,7 @@ export function SignUpModal() {
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="block text-xs font-medium text-neutral-700 mb-1.5"
+                  className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                 >
                   Email address
                 </label>
@@ -344,7 +344,7 @@ export function SignUpModal() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                  className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
                   placeholder="name@domain.com"
                 />
               </div>
@@ -352,7 +352,7 @@ export function SignUpModal() {
               <div>
                 <label
                   htmlFor="auth-password"
-                  className="block text-xs font-medium text-neutral-700 mb-1.5"
+                  className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
                 >
                   Password
                 </label>
@@ -364,7 +364,7 @@ export function SignUpModal() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                  className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
                   placeholder="Minimum 6 characters"
                 />
               </div>
@@ -373,7 +373,7 @@ export function SignUpModal() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                  className="w-full inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-3 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
                 >
                   {submitting
                     ? 'Please wait...'
@@ -385,9 +385,11 @@ export function SignUpModal() {
             </form>
 
             <div className="my-5 flex items-center gap-3">
-              <div className="h-px flex-1 bg-neutral-200" />
-              <span className="text-xs text-neutral-500">or</span>
-              <div className="h-px flex-1 bg-neutral-200" />
+              <div className="h-px flex-1 bg-neutral-200 dark:bg-neutral-800" />
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                or
+              </span>
+              <div className="h-px flex-1 bg-neutral-200 dark:bg-neutral-800" />
             </div>
 
             <Magnetic strength={0.18} maxOffset={8} className="w-full">
@@ -395,7 +397,7 @@ export function SignUpModal() {
                 type="button"
                 onClick={handleGoogleSignUp}
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-3 text-sm font-medium text-neutral-900 bg-white border border-neutral-300 rounded-full px-6 py-3 hover:border-neutral-900 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                className="w-full inline-flex items-center justify-center gap-3 text-sm font-medium text-neutral-900 dark:text-neutral-100 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-full px-6 py-3 hover:border-neutral-900 dark:hover:border-neutral-300 disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
               >
                 <svg
                   width="18"
@@ -406,19 +408,19 @@ export function SignUpModal() {
                 >
                   <path
                     d="M21.805 10.023H12.2v3.955h5.512c-.237 1.27-.956 2.346-2.036 3.067v2.548h3.292c1.926-1.773 3.037-4.384 3.037-7.482 0-.695-.062-1.367-.2-2.088Z"
-                    fill="#171717"
+                    className="fill-[#171717] dark:fill-neutral-100"
                   />
                   <path
                     d="M12.2 22c2.753 0 5.06-.912 6.747-2.467l-3.292-2.548c-.912.611-2.078.972-3.455.972-2.656 0-4.906-1.793-5.71-4.203H3.092v2.63C4.77 19.718 8.215 22 12.2 22Z"
-                    fill="#404040"
+                    className="fill-[#404040] dark:fill-neutral-300"
                   />
                   <path
                     d="M6.49 13.754A5.995 5.995 0 0 1 6.176 11.8c0-.678.117-1.336.314-1.954V7.216H3.092A9.97 9.97 0 0 0 2 11.8c0 1.613.386 3.139 1.092 4.584l3.398-2.63Z"
-                    fill="#737373"
+                    className="fill-[#737373] dark:fill-neutral-400"
                   />
                   <path
                     d="M12.2 5.643c1.497 0 2.84.515 3.897 1.525l2.922-2.922C17.255 2.603 14.948 1.6 12.2 1.6 8.215 1.6 4.77 3.882 3.092 7.216l3.398 2.63c.804-2.41 3.054-4.203 5.71-4.203Z"
-                    fill="#171717"
+                    className="fill-[#171717] dark:fill-neutral-100"
                   />
                 </svg>
                 <span>Continue with Google</span>
@@ -427,10 +429,12 @@ export function SignUpModal() {
           </div>
         ) : !emailVerified ? (
           <div className="mt-6 space-y-4">
-            <div className="p-4 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-700 leading-relaxed">
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
               A verification link has been sent to{' '}
-              <span className="font-medium text-neutral-900">{user.email}</span>.
-              Open the link in your inbox, then confirm below.
+              <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                {user.email}
+              </span>
+              . Open the link in your inbox, then confirm below.
             </div>
 
             <div className="flex flex-col gap-2.5">
@@ -438,7 +442,7 @@ export function SignUpModal() {
                 type="button"
                 onClick={handleCheckVerification}
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-3 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-3 disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {submitting ? 'Checking...' : "I've verified my email"}
               </button>
@@ -448,7 +452,7 @@ export function SignUpModal() {
                   type="button"
                   onClick={handleResendVerification}
                   disabled={submitting}
-                  className="text-xs font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-neutral-900 cursor-pointer"
+                  className="text-xs font-medium text-neutral-700 dark:text-neutral-300 underline underline-offset-4 decoration-neutral-400 dark:decoration-neutral-600 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
                 >
                   Resend verification email
                 </button>
@@ -456,7 +460,7 @@ export function SignUpModal() {
                   type="button"
                   onClick={handleSignOut}
                   disabled={submitting}
-                  className="text-xs font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-neutral-900 cursor-pointer"
+                  className="text-xs font-medium text-neutral-700 dark:text-neutral-300 underline underline-offset-4 decoration-neutral-400 dark:decoration-neutral-600 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
                 >
                   Sign out
                 </button>
@@ -465,15 +469,17 @@ export function SignUpModal() {
           </div>
         ) : (
           <form onSubmit={handleSaveProfile} className="mt-6 space-y-4">
-            <div className="pb-3 border-b border-neutral-200 text-sm text-neutral-600">
+            <div className="pb-3 border-b border-neutral-200 dark:border-neutral-800 text-sm text-neutral-600 dark:text-neutral-400">
               Signed in as{' '}
-              <span className="font-medium text-neutral-900">{user.email}</span>
+              <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                {user.email}
+              </span>
             </div>
 
             <div>
               <label
                 htmlFor="signup-name"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
               >
                 Full name
               </label>
@@ -488,13 +494,13 @@ export function SignUpModal() {
                   setNoticeMessage(null);
                 }}
                 disabled={profileLoading || submitting}
-                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
                 placeholder="Your name"
               />
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-neutral-700 mb-1.5">
+              <span className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
                 Project focus
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -511,8 +517,8 @@ export function SignUpModal() {
                       disabled={profileLoading || submitting}
                       className={`px-3 py-2 text-xs font-medium rounded-xl border transition-colors cursor-pointer ${
                         selected
-                          ? 'bg-neutral-900 text-white border-neutral-900'
-                          : 'bg-white text-neutral-700 border-neutral-300 hover:border-neutral-900'
+                          ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white'
+                          : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-300'
                       }`}
                     >
                       {type}
@@ -525,7 +531,7 @@ export function SignUpModal() {
             <div>
               <label
                 htmlFor="signup-city"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5"
               >
                 City (optional)
               </label>
@@ -539,7 +545,7 @@ export function SignUpModal() {
                   setNoticeMessage(null);
                 }}
                 disabled={profileLoading || submitting}
-                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 bg-white border border-neutral-300 rounded-xl focus:outline-none focus:border-neutral-900 transition-colors"
+                className="w-full px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
                 placeholder="Paris, London, New York..."
               />
             </div>
@@ -549,7 +555,7 @@ export function SignUpModal() {
                 <button
                   type="submit"
                   disabled={profileLoading || submitting}
-                  className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 rounded-full px-6 py-2.5 hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-2.5 disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   {submitting ? 'Saving...' : 'Save profile'}
                 </button>
@@ -559,7 +565,7 @@ export function SignUpModal() {
                 type="button"
                 onClick={handleSignOut}
                 disabled={submitting}
-                className="text-sm font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-neutral-900 hover:decoration-neutral-900 transition-colors cursor-pointer"
+                className="text-sm font-medium text-neutral-700 dark:text-neutral-300 underline underline-offset-4 decoration-neutral-400 dark:decoration-neutral-600 hover:text-neutral-900 dark:hover:text-white hover:decoration-neutral-900 dark:hover:decoration-white transition-colors cursor-pointer"
               >
                 Sign out
               </button>

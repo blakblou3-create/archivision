@@ -177,38 +177,11 @@ export function ImageMarquee() {
   };
 
   return (
-    <section className="relative py-4 overflow-hidden">
-      {/* Top curved white mask */}
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[80px] sm:h-[100px] z-10">
-        <svg
-          viewBox="0 0 1440 100"
-          preserveAspectRatio="none"
-          className="w-full h-full block"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"
-            fill="#ffffff"
-          />
-        </svg>
-      </div>
-
-      {/* Bottom curved white mask */}
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[80px] sm:h-[100px] z-10">
-        <svg
-          viewBox="0 0 1440 100"
-          preserveAspectRatio="none"
-          className="w-full h-full block"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"
-            fill="#ffffff"
-          />
-        </svg>
-      </div>
-
-      {/* Draggable infinite marquee track */}
+    <div
+      aria-label="Galerie architecturale"
+      className="absolute inset-0 z-0 h-full w-full overflow-hidden"
+    >
+      {/* Draggable full-screen infinite marquee track */}
       <div
         ref={trackRef}
         onPointerDown={handlePointerDown}
@@ -216,20 +189,20 @@ export function ImageMarquee() {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         style={{ willChange: 'transform', touchAction: 'pan-y' }}
-        className={`flex w-max gap-3 sm:gap-4 py-4 select-none ${
+        className={`flex w-max h-full gap-2 sm:gap-3 select-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
         {DUPLICATED_IMAGES.map((image, idx) => (
           <div
             key={idx}
-            className="w-60 h-80 sm:w-80 sm:h-[32rem] flex-shrink-0 rounded-2xl overflow-hidden bg-neutral-100"
+            className="w-[78vw] sm:w-[48vw] md:w-[36vw] lg:w-[28vw] h-full flex-shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-900 transition-colors duration-300"
           >
             <img
               src={image.primary}
               onError={(e) => handleImageError(e, image.fallback)}
               className="w-full h-full object-cover pointer-events-none"
-              loading="lazy"
+              loading={idx < 4 ? 'eager' : 'lazy'}
               draggable={false}
               referrerPolicy="no-referrer"
               alt={image.alt}
@@ -237,6 +210,6 @@ export function ImageMarquee() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

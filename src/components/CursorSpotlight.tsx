@@ -139,9 +139,9 @@ export function CursorSpotlight() {
           visible ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(23,23,23,0.14)_0%,rgba(23,23,23,0.065)_36%,rgba(23,23,23,0.02)_60%,transparent_74%)]" />
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(23,23,23,0.14)_0%,rgba(23,23,23,0.065)_36%,rgba(23,23,23,0.02)_60%,transparent_74%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.06)_36%,rgba(255,255,255,0.015)_60%,transparent_74%)]" />
         <div
-          className={`absolute inset-[130px] rounded-full bg-[radial-gradient(circle,rgba(23,23,23,0.13)_0%,rgba(23,23,23,0.045)_52%,transparent_76%)] transition-opacity duration-200 ${
+          className={`absolute inset-[130px] rounded-full bg-[radial-gradient(circle,rgba(23,23,23,0.13)_0%,rgba(23,23,23,0.045)_52%,transparent_76%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.04)_52%,transparent_76%)] transition-opacity duration-200 ${
             magneticActive ? 'opacity-100' : 'opacity-70'
           }`}
         />
