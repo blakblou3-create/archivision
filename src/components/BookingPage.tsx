@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft, CalendarCheck2, Check } from 'lucide-react';
+import { ArrowLeft, CalendarCheck2, Check, Mail } from 'lucide-react';
 import { collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { useAuth } from './AuthContext';
@@ -17,6 +17,7 @@ const APPOINTMENT_PROJECT_TYPES: AppointmentProjectType[] = [
   'Rénovation / Sur-mesure',
 ];
 
+const STUDIO_EMAIL = 'blakblou3@gmail.com';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[0-9+()\s\-.]{6,30}$/;
 
@@ -32,6 +33,23 @@ interface SubmittedAppointment {
   phone: string;
   projectType: AppointmentProjectType;
   notes: string;
+  emailDelivered: boolean;
+}
+
+function buildMailtoHref(appt: SubmittedAppointment): string {
+  const subject = `Nouveau rendez-vous EL AFAK CONSTRUCTION — ${appt.lastName} ${appt.firstName}`;
+  const bodyLines = [
+    'Demande de rendez-vous — EL AFAK CONSTRUCTION',
+    `Nom : ${appt.lastName}`,
+    `Prénom : ${appt.firstName}`,
+    `Adresse e-mail : ${appt.email}`,
+    `Téléphone : ${appt.phone}`,
+    `Type de projet : ${appt.projectType}`,
+    `Référence : ${appt.id}`,
+    ...(appt.notes ? ['', `Message : ${appt.notes}`] : []),
+  ];
+
+  return `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
 }
 
 export function BookingPage({ onBack }: BookingPageProps) {
@@ -143,6 +161,32 @@ export function BookingPage({ onBack }: BookingPageProps) {
         handleFirestoreError(firestoreErr, OperationType.CREATE, path);
       }
 
+      let emailDelivered = false;
+      try {
+        const apiBase = (import.meta.env.VITE_API_BASE_URL || '')
+          .trim()
+          .replace(/\/+$/, '');
+        const response = await fetch(`${apiBase}/api/appointments/notify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            appointmentId: appointmentRef.id,
+            firstName: cleanFirstName,
+            lastName: cleanLastName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            projectType: validProjectType,
+            notes: cleanNotes,
+          }),
+        });
+        if (response.ok) {
+          const data = (await response.json()) as { delivered?: boolean };
+          emailDelivered = Boolean(data.delivered);
+        }
+      } catch {
+        emailDelivered = false;
+      }
+
       setSubmitted({
         id: appointmentRef.id,
         firstName: cleanFirstName,
@@ -151,6 +195,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
         phone: cleanPhone,
         projectType: validProjectType,
         notes: cleanNotes,
+        emailDelivered,
       });
     } catch {
       setErrorMessage(
@@ -204,8 +249,9 @@ export function BookingPage({ onBack }: BookingPageProps) {
             Demande de rendez-vous confirmée
           </h2>
           <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            Merci {submitted.firstName} {submitted.lastName}. Votre demande a
-            bien été enregistrée par EL AFAK CONSTRUCTION.
+            {submitted.emailDelivered
+              ? `Merci ${submitted.firstName} ${submitted.lastName}. Votre demande et vos coordonnées ont été enregistrées et transmises par e-mail à EL AFAK CONSTRUCTION.`
+              : `Merci ${submitted.firstName} ${submitted.lastName}. Votre demande a bien été enregistrée par EL AFAK CONSTRUCTION.`}
           </p>
 
           <dl className="mt-6 pt-6 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
@@ -244,11 +290,26 @@ export function BookingPage({ onBack }: BookingPageProps) {
           </dl>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
+            {!submitted.emailDelivered && (
+              <Magnetic strength={0.24} maxOffset={10}>
+                <a
+                  href={buildMailtoHref(submitted)}
+                  className="inline-flex items-center justify-center gap-2 text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>Envoyer par e-mail</span>
+                </a>
+              </Magnetic>
+            )}
             <Magnetic strength={0.24} maxOffset={10}>
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
+                className={
+                  submitted.emailDelivered
+                    ? 'inline-flex items-center justify-center text-sm font-medium text-white bg-neutral-900 hover:bg-neutral-800 dark:text-neutral-950 dark:bg-white dark:hover:bg-neutral-200 rounded-full px-6 py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100'
+                    : 'inline-flex items-center justify-center text-sm font-medium text-neutral-900 dark:text-neutral-100 border border-neutral-300 dark:border-neutral-700 rounded-full px-6 py-3 hover:border-neutral-900 dark:hover:border-neutral-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100'
+                }
               >
                 Retour à l&apos;accueil
               </button>
